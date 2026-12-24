@@ -1,0 +1,16 @@
+name: PixelBar
+options:
+  bundleIdPrefix: com.pixelbar
+targets:
+  PixelBar:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: Чтобы отправлять команды на твой компьютер
+        NSAppTransportSecurity: {NSAllowsArbitraryLoads: true}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
