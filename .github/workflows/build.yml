@@ -1,0 +1,20 @@
+name: build-ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o "$(ls PixelBar*.zip | grep -v PC | head -1)"
+      - run: brew install xcodegen
+      - working-directory: PixelBar
+        run: |
+          xcodegen
+          xcodebuild -project PixelBar.xcodeproj -scheme PixelBar -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/PixelBar.app Payload/
+          zip -r PixelBar.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PixelBar
+          path: PixelBar/PixelBar.ipa
